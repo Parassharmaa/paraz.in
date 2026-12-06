@@ -12,8 +12,34 @@ import { SectionNav } from "@/components/section-nav";
 import { WorkTimeline } from "@/components/work-timeline";
 
 export const metadata: Metadata = {
-	title: `${RESUME_DATA.name} | ${RESUME_DATA.about}`,
+	title: { absolute: `${RESUME_DATA.name} | ${RESUME_DATA.about}` },
 	description: RESUME_DATA.summary,
+	alternates: { canonical: "/" },
+};
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": `${RESUME_DATA.personalWebsiteUrl}/#website`,
+			url: RESUME_DATA.personalWebsiteUrl,
+			name: RESUME_DATA.name,
+			description: RESUME_DATA.summary,
+			inLanguage: "en",
+		},
+		{
+			"@type": "Person",
+			"@id": `${RESUME_DATA.personalWebsiteUrl}/#person`,
+			name: RESUME_DATA.name,
+			url: RESUME_DATA.personalWebsiteUrl,
+			description: RESUME_DATA.summary,
+			jobTitle: "Software Engineer and Technical Lead",
+			worksFor: { "@type": "Organization", name: "Autify" },
+			address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
+			sameAs: RESUME_DATA.contact.social.map((s) => s.url),
+		},
+	],
 };
 
 export default function Page() {
@@ -26,6 +52,13 @@ export default function Page() {
 
 	return (
 		<main className="relative">
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<SectionNav />
 			{/* Hero — full viewport */}
 			<div className="mx-auto max-w-3xl px-6 md:px-8">

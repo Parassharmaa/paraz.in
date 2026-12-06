@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MDXContent } from "@/components/mdx-components";
 import { AnimatedSection } from "@/components/motion/animated-section";
 import { ReadingProgress } from "@/components/reading-progress";
+import { RESUME_DATA } from "@/data/resume-data";
 
 interface PostPageProps {
 	params: Promise<{ slug: string }>;
@@ -18,15 +19,32 @@ export async function generateMetadata({
 }: PostPageProps): Promise<Metadata> {
 	const { slug } = await params;
 	const post = getPostBySlug(slug);
-	if (!post) return {};
+	if (!post || !post.published) return {};
+	const url = `/posts/${post.slug}`;
 	return {
 		title: post.title,
 		description: post.description,
+		alternates: { canonical: url },
+		openGraph: {
+			type: "article",
+			url,
+			title: post.title,
+			description: post.description,
+			publishedTime: post.date,
+			authors: [RESUME_DATA.name],
+		},
+		twitter: {
+			card: "summary_large_image",
+			title: post.title,
+			description: post.description,
+		},
 	};
 }
 
 export async function generateStaticParams() {
-	return posts.map((post) => ({ slug: post.slug }));
+	return posts
+		.filter((post) => post.published)
+		.map((post) => ({ slug: post.slug }));
 }
 
 function formatDate(date: string) {
@@ -45,8 +63,30 @@ export default async function PostPage({ params }: PostPageProps) {
 		notFound();
 	}
 
+	const site = RESUME_DATA.personalWebsiteUrl;
+	const jsonLd = {
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: post.title,
+		description: post.description,
+		datePublished: post.date,
+		dateModified: post.date,
+		inLanguage: "en",
+		mainEntityOfPage: `${site}/posts/${post.slug}`,
+		image: `${site}/posts/${post.slug}/opengraph-image`,
+		author: { "@type": "Person", name: RESUME_DATA.name, url: site },
+		publisher: { "@type": "Person", name: RESUME_DATA.name, url: site },
+	};
+
 	return (
 		<>
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<ReadingProgress />
 			<main className="mx-auto max-w-3xl px-6 md:px-8 py-20">
 				<div className="space-y-12">

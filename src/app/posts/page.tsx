@@ -4,7 +4,8 @@ import { AnimatedSection } from "@/components/motion/animated-section";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 
 export const metadata = {
-	title: "Posts",
+	title: "Writing",
+	alternates: { canonical: "/posts" },
 	description:
 		"Blog posts about software engineering, side projects, and more.",
 };
