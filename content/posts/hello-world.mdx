@@ -62,25 +62,42 @@ published: true
 - The **advantage** $A_i$ for each output $o_i$ is calculated relative to the group's average reward. This measures how much better or worse the output is compared to the average performance of the group:
 
 $$
-A_i = \frac{r_i - \text{mean}(\{r_1, r_2, \cdots, r_G\})}{\text{std}(\{r_1, r_2, \cdots, r_G\})}
+\begin{aligned}
+R &= \{r_1, r_2, \ldots, r_G\} \\
+A_i &= \frac{r_i - \text{mean}(R)}{\text{std}(R)}
+\end{aligned}
 $$
 
 **Step 4: Policy Optimization**
 
-The policy is updated to maximize the following objective function:
+I’ll use $w_i$ for the importance weight and $c_i$ for its clipped value.
 
 $$
-\mathcal{J}_{GRPO}(\theta) = \mathbb{E}[q \sim P(Q), \{o_i\}_{i=1}^{G} \sim \pi_{\theta_{old}}(O|q)]
+\begin{aligned}
+w_i &= \frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} \\
+c_i &= \text{clip}(w_i, 1-\varepsilon, 1+\varepsilon) \\
+L_i &= \min(w_i A_i, c_i A_i) \\
+&\quad - \beta \, \mathbb{D}_{KL}(\pi_\theta || \pi_{ref})
+\end{aligned}
 $$
 
-$$
-\frac{1}{G} \sum_{i=1}^{G} \left( \min \left( \frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} A_i, \text{clip}\left(\frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}, 1-\varepsilon, 1+\varepsilon \right) A_i \right) - \beta \mathbb{D}_{KL}(\pi_\theta || \pi_{ref}) \right)
-$$
-
-Where the KL divergence is defined as:
+The policy update maximizes the expected average of these terms.
 
 $$
-\mathbb{D}_{KL}(\pi_\theta || \pi_{ref}) = \frac{\pi_{ref}(o_i|q)}{\pi_\theta(o_i|q)} - \log \frac{\pi_{ref}(o_i|q)}{\pi_\theta(o_i|q)} - 1
+\begin{aligned}
+q &\sim P(Q) \\
+\{o_i\}_{i=1}^{G} &\sim \pi_{\theta_{old}}(O|q) \\
+\mathcal{J}_{GRPO}(\theta) &= \mathbb{E}\!\left[\frac{1}{G}\sum_{i=1}^{G}L_i\right]
+\end{aligned}
+$$
+
+For the KL penalty, let $u_i$ be the ratio of the reference policy’s probability to the current policy’s probability.
+
+$$
+\begin{aligned}
+u_i &= \frac{\pi_{ref}(o_i|q)}{\pi_\theta(o_i|q)} \\
+\mathbb{D}_{KL}(\pi_\theta || \pi_{ref}) &= u_i-\log u_i-1
+\end{aligned}
 $$
 
 - $\frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}$ is the **importance weight**, which measures how much the new policy $\pi_\theta$ differs from the old policy $\pi_{\theta_{old}}$.

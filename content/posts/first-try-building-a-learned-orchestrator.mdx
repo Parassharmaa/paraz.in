@@ -30,7 +30,7 @@ In the current prototype, the orchestrator is built on top of `Qwen/Qwen3-0.6B`.
 
 The checkpoint stores only the small routing heads. The base model is loaded separately. That matters because the router can stay cheap and easy to retrain while the workers can be anything: local Ollama models, cloud-hosted coding models, larger reasoning models, or future models that are not in the pool yet.
 
-<img src="/diagrams/mempool-orchestrator-architecture.svg" alt="mempool orchestrator architecture diagram showing the measured training loop, Qwen3 router backbone, lightweight heads, worker registry, logit mask, and worker execution path." className="mx-auto my-8 rounded border border-zinc-200" />
+<img loading="lazy" src="/diagrams/mempool-orchestrator-architecture.svg" alt="mempool orchestrator architecture diagram showing the measured training loop, Qwen3 router backbone, lightweight heads, worker registry, logit mask, and worker execution path." className="mx-auto my-8 rounded border border-zinc-200" />
 
 The important distinction is that the orchestrator is not trying to answer the user directly. It answers a smaller question:
 
@@ -38,7 +38,7 @@ The important distinction is that the orchestrator is not trying to answer the u
 
 That question is easier to measure than open-ended generation.
 
-## What I built first
+## The first experiment
 
 I started with the smallest loop that could prove the plumbing:
 
@@ -67,7 +67,7 @@ The dataset is tiny: **53 training rows** and **13 held-out rows**. That is not 
 
 The first useful result came from comparing three steps:
 
-<img src="/diagrams/mempool-results.svg" alt="First mempool result progression: E0 smoke reached 30.8 percent held-out worker accuracy, v0 reached 53.9 percent, and v1 with Qwen3 0.6B reached 69.2 percent worker accuracy and 76.9 percent workflow accuracy on the tiny held-out split." className="mx-auto my-8" />
+<img loading="lazy" src="/diagrams/mempool-results.svg" alt="First mempool result progression: E0 smoke reached 30.8 percent held-out worker accuracy, v0 reached 53.9 percent, and v1 with Qwen3 0.6B reached 69.2 percent worker accuracy and 76.9 percent workflow accuracy on the tiny held-out split." className="mx-auto my-8" />
 
 | Run | Base | Held-out worker accuracy | Held-out workflow accuracy |
 |---|---:|---:|---:|
@@ -110,7 +110,7 @@ Real systems have changing model pools. A local model may be unavailable. A clou
 
 The next architecture needs a dynamic worker registry:
 
-<img src="/diagrams/mempool-first-run.svg" alt="mempool first run diagram showing benchmark rows flowing into a routing dataset, Qwen3 router, runtime policy mask, worker execution, and a feedback loop for new outcomes." className="mx-auto my-8" />
+<img loading="lazy" src="/diagrams/mempool-first-run.svg" alt="mempool first run diagram showing benchmark rows flowing into a routing dataset, Qwen3 router, runtime policy mask, worker execution, and a feedback loop for new outcomes." className="mx-auto my-8" />
 
 The plan is:
 

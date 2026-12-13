@@ -1,6 +1,6 @@
 import { GitHubIcon } from "./GitHubIcon";
+import { GoogleScholarIcon } from "./GoogleScholarIcon";
 import { LinkedInIcon } from "./LinkedInIcon";
 import { XIcon } from "./XIcon";
-import { GoogleScholarIcon } from "./GoogleScholarIcon";
 
-export { GitHubIcon, LinkedInIcon, XIcon, GoogleScholarIcon };
+export { GitHubIcon, GoogleScholarIcon, LinkedInIcon, XIcon };

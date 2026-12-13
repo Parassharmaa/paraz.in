@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 type Theme = "light" | "dark";
 
@@ -23,7 +30,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let resolved: Theme = "dark";
-    const stored = localStorage.getItem("theme");
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch {}
     if (stored === "light" || stored === "dark") {
       resolved = stored;
     } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
@@ -37,14 +47,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
       document.documentElement.classList.toggle("light", next === "light");
-      localStorage.setItem("theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
       return next;
     });
   }, []);
 
-  return (
-    <ThemeContext value={{ theme, toggle }}>
-      {children}
-    </ThemeContext>
-  );
+  return <ThemeContext value={{ theme, toggle }}>{children}</ThemeContext>;
 }

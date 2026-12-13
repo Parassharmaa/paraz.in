@@ -1,15 +1,14 @@
 // Compile every diagrams/*.d2 source to public/diagrams/*.svg.
 // Run via `pnpm diagrams`. Hooked into `pnpm build` so a `vercel build`
-// produces fresh SVGs without manual checkin (though we DO commit them
-// for fast PR review + offline preview — see diagrams/README.md).
+// produces fresh SVGs without manual checkin for local review.
 //
-// Uses @terrastruct/d2's WASM build so there's no native binary
+// Uses @d2lang/d2's WASM build so there's no native binary
 // dependency; the same package works on macOS / Linux / Vercel.
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { D2 } from "@terrastruct/d2";
+import { D2 } from "@d2lang/d2";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -45,7 +44,7 @@ async function main() {
 }
 
 await main();
-// @terrastruct/d2 spins a Node worker for the WASM runtime and does not
+// @d2lang/d2 spins a Node worker for the WASM runtime and does not
 // expose a teardown method, so the worker keeps the event loop alive
 // indefinitely after main() resolves. Without an explicit exit the
 // `pnpm build` chain hangs forever (which broke the Vercel deploy on

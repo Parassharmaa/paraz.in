@@ -1,4 +1,9 @@
-import { GitHubIcon, LinkedInIcon, XIcon, GoogleScholarIcon } from "@/components/icons";
+import {
+  GitHubIcon,
+  GoogleScholarIcon,
+  LinkedInIcon,
+  XIcon,
+} from "@/components/icons";
 
 export const RESUME_DATA = {
   name: "Paras Sharma",
@@ -7,12 +12,12 @@ export const RESUME_DATA = {
   locationLink: null,
   about: "Read, Write, Execute",
   summary:
-    "Software engineer and technical lead with 7+ years of experience, working at the intersection of applied AI and product development. Builds agent systems, experiments with audio models, and brings task-specific models into local applications. At Autify, leads technical work on Genesis, an AI-driven quality engineering platform. Previously co-founded Kidaura, building developmental screening and personalized intervention tools.",
+    "Paras Sharma is a software engineer in Tokyo. He works with the Autify team on Genesis and Aximo. His work also includes Kumoba and Kidaura.",
   avatarUrl: "paraz.png",
   personalWebsiteUrl: "https://paraz.in",
   contact: {
     email: "mail2paras.s@gmail.com",
-    tel: "+81-90-5040-8148",
+    tel: null,
     social: [
       {
         name: "GitHub",
@@ -39,8 +44,7 @@ export const RESUME_DATA = {
   education: [
     {
       school: "Guru Nanak Dev University",
-      degree:
-        "Bachelor's Degree in Computer Science and Engineering",
+      degree: "B.Tech. in Computer Science and Engineering · GPA 8.9/10",
       start: "2015",
       end: "2019",
     },
@@ -48,28 +52,31 @@ export const RESUME_DATA = {
   work: [
     {
       company: "Autify",
+      period: "Oct 2024 – Present",
       link: "https://autify.com",
       badges: ["Tokyo"],
-      title: "Senior Software Engineer",
+      title: "Senior Software Engineer and Technical Lead",
       logo: null,
       start: "2024",
       end: null,
       description:
-        "Working on AI-driven Quality Assurance tools. Developed multi-environment desktop app using Electron, TypeScript and React. Built integrations with Atlassian, Jira, and Figma. Implemented Computer/Mobile Use agents using Vision Language Models. Technical lead for Genesis, building product architecture and AI-native workflows.",
+        "Our team works on Genesis agents that turn requirements and code into tests. I’ve worked on Aximo’s browser and mobile testing tools, including how agents choose tools and resume interrupted tests.",
     },
     {
       company: "Kidaura",
+      period: "Mar 2019 – Aug 2024",
       link: "https://kidaura.in",
       badges: [],
-      title: "Director & Co-Founder (Technology)",
+      title: "Director and Co-Founder, Technology",
       logo: null,
       start: "2019",
       end: "2024",
       description:
-        "Managed product team for a special needs intervention platform. Implemented NextJS project with Apollo GraphQL, Express, and MongoDB. Created data analytics pipeline using Python, RabbitMQ, and PyTorch for game-based Autism screening (86% sensitivity). Developed GenAI-based curriculum creation and recommendation system.",
+        "As a co-founder, I worked with clinicians and engineers on ScreenPlay, a game-based screening tool, and Kidaura Care, a platform for therapy teams. We took ScreenPlay through field testing and published a patent application.",
     },
     {
       company: "Salzburg Global Seminar",
+      period: "Jun 2023 – Present",
       link: "https://www.salzburgglobal.org/people?userID=44668&viewType=1&cHash=0acf66255d70bad82364f9a8cf975cb7",
       badges: [],
       title: "Fellow",
@@ -77,47 +84,28 @@ export const RESUME_DATA = {
       start: "2023",
       end: null,
       description:
-        "Fellow of the Japan-India Transformative Technology Network - 2023. Connects and empowers outstanding change-makers in India and Japan.",
+        "I joined the 2023 Japan-India Transformative Technology Network, a fellowship for people working on technology in both countries.",
     },
     {
-      company: "Freelance",
+      company: "Independent",
+      period: "Jan 2017 – Mar 2020",
       link: null,
       badges: ["Remote"],
-      title: "Data, ML, Python",
+      title: "Data, ML and Full-Stack Engineer",
       logo: null,
       start: "2017",
       end: "2020",
       description:
-        "Implemented API servers in Django Rest Framework with ReactJS. Worked on Python, AI/ML related projects. Assisted in quick prototyping and feature validation.",
+        "I worked with early-stage teams on Node.js and Python APIs, React apps and machine learning prototypes.",
     },
   ],
-  skills: [
-    { name: "Python", category: "language" },
-    { name: "TypeScript", category: "language" },
-    { name: "JavaScript", category: "language" },
-    { name: "Rust", category: "language" },
-    { name: "GoLang", category: "language" },
-    { name: "ReactJS", category: "framework" },
-    { name: "NextJS", category: "framework" },
-    { name: "Django", category: "framework" },
-    { name: "Flutter", category: "framework" },
-    { name: "AWS", category: "tools" },
-    { name: "MongoDB", category: "tools" },
-    { name: "PostgreSQL", category: "tools" },
-    { name: "Docker", category: "tools" },
-    { name: "Kubernetes", category: "tools" },
-    { name: "Machine Learning", category: "ai" },
-    { name: "AI Agents", category: "ai" },
-    { name: "LLMs", category: "ai" },
-    { name: "Data Science", category: "ai" },
-    { name: "Project Management", category: "tools" },
-  ] as const,
   research: [
     {
       title: "Flash Flood Susceptibility Mapping",
-      fullTitle: "Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification",
+      fullTitle:
+        "Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification",
       description:
-        "Graph Neural Network approach for flash flood susceptibility mapping that respects watershed connectivity. Achieved AUC = 0.978 using GraphSAGE on 460 sub-watersheds with six-year SAR flood inventory. Features conformal prediction for statistically guaranteed 90% coverage intervals and identifies 1,457 km of high-risk highways.",
+        "Swastika Sharma and I linked 460 sub-watersheds in Himachal Pradesh to study how upstream flooding affects downstream risk. In our paper, GraphSAGE scored 0.978 AUC when we held out one river basin at a time.",
       year: "2026",
       tags: ["GNN", "Remote Sensing", "Conformal Prediction", "Flood Mapping"],
       links: {
@@ -127,104 +115,123 @@ export const RESUME_DATA = {
     },
     {
       title: "WhisperGate",
-      fullTitle: "WhisperGate: Silence-Aware Gating for Hallucination-Free Speech Recognition with Frozen Whisper",
+      fullTitle:
+        "WhisperGate: Silence-Aware Gating for Hallucination-Free Speech Recognition with Frozen Whisper",
       description:
-        "A lightweight trainable gate module (~12K parameters) that sits between Whisper's frozen encoder and decoder, learning to classify each encoder frame as speech or non-speech. Eliminates 100% of hallucinations on silence and noise inputs while preserving clean-speech word error rate.",
+        "WhisperGate checks for speech before Whisper decodes the audio. In tests with attention bias, Whisper Tiny produced no false transcripts on silence or white noise. Word error rate on clean speech changed from 8.21% to 8.24%.",
       year: "2026",
       tags: ["ASR", "Whisper", "Hallucination", "Gating"],
       links: {
-        paper: "https://github.com/Parassharmaa/whisper-gate/blob/main/paper/main.pdf",
+        paper:
+          "https://github.com/Parassharmaa/whisper-gate/blob/main/paper/main.pdf",
         code: "https://github.com/Parassharmaa/whisper-gate",
       },
     },
     {
       title: "Pulse-Driven Neural Architecture (PDNA)",
-      fullTitle: "Pulse-Driven Neural Architecture: Learnable Oscillatory Dynamics for Robust Continuous-Time Sequence Processing",
+      fullTitle:
+        "Pulse-Driven Neural Architecture: Learnable Oscillatory Dynamics for Robust Continuous-Time Sequence Processing",
       description:
-        "Introduces structured oscillatory dynamics into continuous-time neural networks. A pulse module injects learnable sinusoidal perturbations that improve temporal gap robustness on sequential tasks, with self-attention for inter-dimensional coordination.",
+        "This study tested whether learned rhythms help a network handle gaps in a sequence of handwritten digits. Across five runs, the pulse variant gained 4.62 percentage points over the baseline on the multi-gap test.",
       year: "2026",
       tags: ["Neural ODE", "Oscillations", "CfC", "Sequence Modeling"],
       links: {
-        paper: "https://github.com/Parassharmaa/pdna/blob/main/paper/main.pdf",
+        paper: "https://arxiv.org/abs/2603.00153",
         code: "https://github.com/Parassharmaa/pdna",
       },
     },
   ],
   projects: [
     {
+      title: "Buddy",
+      techStack: ["Kotlin", "Android", "Gradle"],
+      description:
+        "An Android assistant in Kotlin. My work included provider setup checks, cancellation and Gradle tests. The app is still in development.",
+      link: { href: "https://github.com/Parassharmaa/buddy" },
+    },
+    {
+      title: "Mempool",
+      techStack: ["Qwen3", "Model routing", "Evaluation"],
+      description:
+        "A small model router that chooses a worker, asks for verification or abstains. The first experiments used a frozen Qwen3 0.6B model. The evaluation set was too small to draw conclusions about production use.",
+      link: { href: "https://github.com/Parassharmaa/mempool" },
+    },
+    {
       title: "Kumoba",
       techStack: ["Rust", "Virtual Machines", "TypeScript SDK", "AI Agents"],
       description:
-        "An open-source sandbox for AI agents. Each sandbox runs in its own virtual machine. Kumoba includes a CLI, TypeScript and Rust SDKs, and a live desktop in the browser. It is in alpha.",
-      link: { href: "https://parassharmaa.github.io/kumoba/" },
+        "An open-source sandbox for AI agents. Each agent gets its own virtual machine on Linux or macOS. The project includes a command line, Rust and TypeScript SDKs, and a browser view of the agent’s desktop.",
+      link: { href: "https://kumoba.dev/" },
     },
     {
       title: "SO-101 Car Parking",
       techStack: ["Robotics", "MuJoCo", "LeRobot", "pi0.5"],
       description:
-        "A fine-tuned pi0.5 policy guides a simulated SO-101 robot arm as it moves toy cars toward colored parking bays. The project includes model weights, datasets, and videos of the evaluation runs.",
+        "A robot arm learned from 280 scripted demonstrations in MuJoCo. In 20 evaluation scenes, two cars ended partly inside the correct bay and none parked fully.",
       link: { href: "https://github.com/Parassharmaa/so101-car-parking" },
     },
     {
       title: "System One Eval",
       techStack: ["AI Evals", "Structured Decisions", "Hugging Face"],
       description:
-        "An open test of whether AI models can follow rules, read evidence, and make reliable choices before software acts.",
-      link: { href: "https://huggingface.co/datasets/blazeofchi/system-one-eval" },
+        "A collection of 60 synthetic tasks with 70 questions about rules, schedules and structured data. A task passes only when every answer is correct. The dataset includes the answers, explanations and scoring script.",
+      link: {
+        href: "https://huggingface.co/datasets/blazeofchi/system-one-eval",
+      },
     },
     {
       title: "Aural One",
       techStack: ["Native Audio", "Model Training", "Python", "Evaluation"],
       description:
-        "An early research model that turns audio and written context into structured decisions. Adapts Gemma 4 E2B's audio components, with public weights, training code, and speaker-held-out evaluations. Results and known limitations are documented alongside the release.",
+        "An experiment with Gemma 4 E2B that scores possible answers from audio and text. In tests using voices excluded from training, emotion recognition varied by language.",
       link: { href: "https://github.com/Parassharmaa/aural-one" },
     },
     {
       title: "Mimi",
       techStack: ["Swift", "MLX", "Speech", "Local Translation", "macOS"],
       description:
-        "A local English-Japanese transcription and translation app for macOS. Includes continued training and evaluation of compact translation models, with public weights and benchmarks. The latest model remains a development candidate while long-text repetition is addressed.",
+        "A macOS app for local English and Japanese transcription and translation. The project includes a 73.4 MB translation pack and a 200-case benchmark.",
       link: { href: "https://github.com/Parassharmaa/mimi" },
     },
     {
       title: "Turtle",
       techStack: ["VLM", "CNC", "Android", "Mobile Use Agent"],
       description:
-        "AI-powered device control system combining Android automation with physical CNC tool head integration for Mobile Use Agent.",
+        "An Android agent that uses screen images and ADB to tap a phone. A separate experiment used a stylus mounted on a Bambu Lab A1. Agent control of the stylus still needs calibration.",
       link: { href: "https://github.com/Parassharmaa/project-turtle" },
     },
     {
       title: "CoWrite",
-      techStack: ["Rust", "Tauri", "Local LLMs", "macOS"],
+      techStack: ["Rust", "Tauri", "React", "macOS"],
       description:
-        "Desktop-based AI writing assistant leveraging local LLMs and modern Rust-based tooling. Focused on performance, offline usability, and macOS global key integration.",
+        "CoWrite is a macOS writing assistant built with Tauri. Select text to correct grammar, shorten it or change the tone. The project includes a worker that handles rewrite requests.",
       link: { href: "https://github.com/Parassharmaa/cowrite" },
     },
     {
       title: "Video Assessment for Behavioral Conditions",
       techStack: ["Gemini", "Multimodal AI", "Iceberg Model"],
       description:
-        "AI-driven system to analyze video data for behavioral traits using the Iceberg Model and Google Gemini multimodal models.",
+        "An exploration of how Gemini and the Iceberg Model can help interpret observations from short video clips.",
     },
     {
       title: "Phil AI: AI Cursor",
       techStack: ["Chrome Extension", "LLMs", "Web Automation"],
       description:
-        "Chrome extension that integrates with LLMs to understand web page content and perform tasks autonomously — form filling, navigation, and interaction.",
+        "Phil is a browser extension that uses a numbered grid to identify where to click. It asks a language model for the next action and can use the page structure to fill forms.",
       link: { href: "https://github.com/Parassharmaa/phil-ai" },
     },
     {
       title: "agent-fetch",
       techStack: ["Rust", "npm", "Security", "AI Agents", "HTTP Client"],
       description:
-        "Sandboxed HTTP client with SSRF protection for AI agents. Prevents DNS rebinding, blocks private IPs, and validates every connection — available as a Rust crate and npm package.",
+        "A Rust HTTP client for AI agents, also available for Node.js. It lets developers restrict which domains an agent can contact, block private network addresses and limit requests.",
       link: { href: "https://github.com/Parassharmaa/agent-fetch" },
     },
     {
       title: "agent-sandbox",
       techStack: ["WASM", "WASI", "Sandbox", "AI Agents"],
       description:
-        "A sandboxed execution environment for AI agents via WASM.",
+        "An embeddable WebAssembly sandbox with a shell, a JavaScript runtime and more than 80 command-line tools. Agents can work with files and run scripts without starting a virtual machine.",
       link: { href: "https://github.com/Parassharmaa/agent-sandbox" },
     },
   ],
